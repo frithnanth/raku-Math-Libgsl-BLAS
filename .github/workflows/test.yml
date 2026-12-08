@@ -25,7 +25,7 @@ jobs:
       - name: Install libgsl-dev
         run: |
           sudo apt update
-          sudo apt install libgsl0-dev
+          sudo apt install libgsl0-dev libblas3 libgslcblas0
       - name: Install Dependencies
         run: |
           zef install --/test --test-depends --deps-only .
