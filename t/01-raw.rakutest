@@ -964,7 +964,7 @@ subtest {
   gsl_matrix_set($dB5, 1, 0, .865e0);
   gsl_matrix_set($dB5, 1, 1, .346e0);
   ok gsl_blas_dsyrk(CblasUpper, CblasNoTrans, $α, $dA5, $β, $dB5) == GSL_SUCCESS, 'αAT(A) + βB: num64';
-  is-deeply (gather for ^2 -> $i { for ^2 -> $j { take gsl_matrix_get($dB5, $i, $j) } }), (-0.0448439e0, -0.09788750000000002e0, 0.865e0, -0.027237499999999984e0), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { for ^2 -> $j { take gsl_matrix_get($dB5, $i, $j) } }) Z≅ (-0.0448439e0, -0.09788750000000002e0, 0.865e0, -0.027237499999999984e0)), 'result: ok';
 
   mgsl_complex_float_rect(0e0, 0e0, $cα);
   mgsl_complex_float_rect(-.3e0, .1e0, $cβ);
