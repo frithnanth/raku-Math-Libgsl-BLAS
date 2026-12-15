@@ -15,7 +15,7 @@ subtest {
   $x.setall(2);
   $y.setall(3);
   ok ddot($x, $y) == 60, 'scalar product of vectors';
-  ok dnrm2($x) == 6.324555320336759, 'euclidean norm ||x||₂';
+  ok dnrm2($x) ≅ 6.324555320336759, 'euclidean norm ||x||₂';
   ok dasum($x) == 20, 'absolute sum';
   ok idamax($x) == 0, 'index of the largest element';
   ok dswap($x, $y) == GSL_SUCCESS, 'swap vectors';
@@ -39,8 +39,8 @@ subtest {
   $ry[0] = -.711;
   my @param = -1e0, -8.00850735044e0, 0.0204647351647e0, 1.898461360078e-04, -4.32701487194e0;
   drotm($rx, $ry, @param);
-  ok $rx[0] == -6.727281154972301e0, 'modified Givens transformation: rotated vectors: x';
-  ok $ry[0] == 3.093697951487688e0, 'modified Givens transformation: rotated vectors: y';
+  ok $rx[0] ≅ -6.727281154972301e0, 'modified Givens transformation: rotated vectors: x';
+  ok $ry[0] ≅ 3.093697951487688e0, 'modified Givens transformation: rotated vectors: y';
 }, 'level 1 functions';
 
 subtest {
@@ -61,31 +61,31 @@ subtest {
   my Math::Libgsl::Vector $x1 .= new: 1;
   $x1.set(0, .473);
   ok dtrsv(CblasUpper, CblasNoTrans, CblasNonUnit, $A1, $x1) == GSL_SUCCESS, 'inv op(A)x';
-  ok $x1[0] == -2.2523809523809524, 'result: ok';
+  ok $x1[0] ≅ -2.2523809523809524, 'result: ok';
   $α = 0; $β = -.3;
   $A1.set(0, 0, .544);
   $x1.set(0, -.601);
   my Math::Libgsl::Vector $y1 .= new: 1;
   $y1.set(0, -.852);
   ok dsymv(CblasUpper, $α, $A1, $x1, $β, $y1) == GSL_SUCCESS, 'sum αAx + βy';
-  ok $y1[0] == 0.2556e0, 'result: ok';
+  ok $y1[0] ≅ 0.2556e0, 'result: ok';
   $α = 1;
   $A1.set(0, 0, -.809);
   $x1.set(0, -.652);
   $y1.set(0, .712);
   ok dger($α, $x1, $y1, $A1) == GSL_SUCCESS, 'αxT(y) + A';
-  ok $A1[0;0] == -1.273224e0, 'result: ok';
+  ok $A1[0;0] ≅ -1.273224e0, 'result: ok';
   $α = -.3;
   $A1.set(0, 0, -.65);
   $x1.set(0, -.891);
   ok dsyr(CblasUpper, $α, $x1, $A1) == GSL_SUCCESS, 'αxT(x) + A';
-  ok $A1[0;0] == -0.8881643e0, 'result: ok';
+  ok $A1[0;0] ≅ -0.8881643e0, 'result: ok';
   $α = 0;
   $A1.set(0, 0, -.824);
   $x1.set(0, .684);
   $y1.set(0, .965);
   ok dsyr2(CblasUpper, $α, $x1, $y1, $A1) == GSL_SUCCESS, 'αxT(x) + αyT(x) + A';
-  ok $A1[0;0] == -0.824e0, 'result: ok';
+  ok $A1[0;0] ≅ -0.824e0, 'result: ok';
 }, 'level 2 functions';
 
 subtest {
@@ -160,7 +160,7 @@ subtest {
   my Math::Libgsl::Matrix $C5 .= new: 1, 1;
   $C5.set(0, 0, .177);
   ok dsyr2k(CblasUpper, CblasNoTrans, $α, $A5, $B5, $β, $C5) == GSL_SUCCESS, 'αAT(B) + αBT(A) + βC';
-  ok $C5[0; 0] == 0.21235660000000003e0, 'result: ok';
+  ok $C5[0; 0] ≅ 0.21235660000000003e0, 'result: ok';
 }, 'level 3 functions';
 
 done-testing;

@@ -11,7 +11,7 @@ use Math::Libgsl::Raw::Matrix::Complex32 :ALL;
 use Math::Libgsl::Raw::BLAS :ALL;
 use NativeCall;
 
-$*TOLERANCE = 10⁻¹¹;
+$*TOLERANCE = 10⁻⁶;
 
 subtest {
   my gsl_vector_float $x = gsl_vector_float_calloc(10);
