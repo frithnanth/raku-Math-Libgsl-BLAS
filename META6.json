@@ -16,8 +16,8 @@
   "builder": "Distribution::Builder::MakeFromJSON",
   "depends": [
     "Math::Libgsl::Constants:ver<0.0.14+>",
-    "Math::Libgsl::Complex",
-    "Math::Libgsl::Matrix"
+    "Math::Libgsl::Complex:ver<0.0.6+>",
+    "Math::Libgsl::Matrix:ver<0.6.4+>"
   ],
   "description": "An interface to libgsl, the Gnu Scientific Library - BLAS (Basic Linear Algebra Subprograms).",
   "license": "Artistic-2.0",
