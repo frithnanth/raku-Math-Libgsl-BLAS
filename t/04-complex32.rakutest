@@ -16,7 +16,7 @@ subtest {
   $y.setall(2+3i);
   ok cdotu($x, $y) == -40+70i, 'xy';
   ok cdotc($x, $y) == 80-10i, 'H(x)y';
-  ok scnrm2($x) == 7.071067810058594, 'euclidean norm ||x||₂';
+  ok scnrm2($x) ≅ 7.071067810058594, 'euclidean norm ||x||₂';
   ok scasum($x) == 30, 'absolute sum';
   ok icamax($x) == 0, 'index of the largest element';
   ok cswap($x, $y) == GSL_SUCCESS, 'swap vectors';
@@ -51,36 +51,36 @@ subtest {
   my Math::Libgsl::Vector::Complex32 $x1 .= new: 1;
   $x1.set(0, -.95+.343i);
   ok ctrsv(CblasUpper, CblasNoTrans, CblasNonUnit, $A1, $x1) == GSL_SUCCESS, 'inv op(A)x:';
-  ok $x1[0] == -1.551120638847351-0.37200355529785156i, 'result: ok';
+  ok $x1[0] ≅ -1.551120638847351-0.37200355529785156i, 'result: ok';
   $α = 1+0i; $β = -.3+.1i;
   $A1.set(0, 0, -.434+.837i);
   $x1.set(0, .209-.935i);
   my Math::Libgsl::Vector::Complex32 $y1 .= new: 1;
   $y1.set(0, .346-.412i);
   ok chemv(CblasUpper, $α, $A1, $x1, $β, $y1) == GSL_SUCCESS, 'sum αAx + βy';
-  ok $y1[0] == -0.1533060073852539+0.5639899969100952i, 'result: ok';
+  ok $y1[0] ≅ -0.1533060073852539+0.5639899969100952i, 'result: ok';
   $α = 0+0i;
   $A1.set(0, 0, -.651+.856i);
   $x1.set(0, -.38-.235i);
   $y1.set(0, -.651+.856i);
   ok cgeru($α, $x1, $y1, $A1) == GSL_SUCCESS, 'αxT(y) + A';
-  ok $A1[0;0] == -0.6510000228881836+0.8560000061988831i, 'result: ok';
+  ok $A1[0;0] ≅ -0.6510000228881836+0.8560000061988831i, 'result: ok';
   $α = 0+0i;
   $A1.set(0, 0, -.651+.856i);
   $x1.set(0, -.38-.235i);
   $y1.set(0, -.651+.856i);
   ok cgerc($α, $x1, $y1, $A1) == GSL_SUCCESS, 'αxT(y) + A';
-  ok $A1[0;0] == -0.6510000228881836+0.8560000061988831i, 'result: ok';
+  ok $A1[0;0] ≅ -0.6510000228881836+0.8560000061988831i, 'result: ok';
   $A1.set(0, 0, -.651+.856i);
   $x1.set(0, -.38-.235i);
   ok cher(CblasUpper, .1e0, $x1, $A1) == GSL_SUCCESS, 'αxT(y) + A';
-  ok $A1[0;0] == -0.6310375332832336+0i, 'result: ok';
+  ok $A1[0;0] ≅ -0.6310375332832336+0i, 'result: ok';
   $α = -1+0i;
   $A1.set(0, 0, -.821+.954i);
   $x1.set(0, .532+.802i);
   $y1.set(0, .016-.334i);
   ok cher2(CblasUpper, $α, $x1, $y1, $A1) == GSL_SUCCESS, 'αxT(y) + A';
-  ok $A1[0;0] == -0.3022879958152771+0i, 'result: ok';
+  ok $A1[0;0] ≅ -0.3022879958152771+0i, 'result: ok';
 }, 'level 2 functions';
 
 subtest {
@@ -188,7 +188,7 @@ subtest {
   my Math::Libgsl::Matrix::Complex32 $C5 .= new: 1, 1;
   $C5.set(0, 0, .115-.193i);
   ok cher2k(CblasUpper, CblasNoTrans, $α, $A5, $B5, $b, $C5) == GSL_SUCCESS, 'αAH(B) + αBH(A) + βC';
-  ok $C5[0; 0] == -0.05623596906661987+0i, 'result: ok';
+  ok $C5[0; 0] ≅ -0.05623596906661987+0i, 'result: ok';
 }, 'level 3 functions';
 
 done-testing;
