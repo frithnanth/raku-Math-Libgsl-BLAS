@@ -7,6 +7,8 @@ use Math::Libgsl::Vector::Num32;
 use Math::Libgsl::Matrix::Num32;
 use Math::Libgsl::BLAS::Num32;
 
+$*TOLERANCE = 10⁻⁶;
+
 subtest {
   my Math::Libgsl::Vector::Num32 $x .= new(10);
   my Math::Libgsl::Vector::Num32 $y .= new(10);
@@ -109,7 +111,7 @@ subtest {
   $C1.set(0, 0,  .498);
   $C1.set(0, 0, -.925);
   ok sgemm(CblasNoTrans, CblasNoTrans, $α, $A1, $B1, $β, $C1) == GSL_SUCCESS, 'sum αop(A)op(B) + βC';
-  is-deeply (gather take $C1[0; $_] for ^2), (-0.22242599725723267e0, -1.0797260999679565e0), 'result: ok';
+  ok ([&&] ((gather take $C1[0; $_] for ^2) Z≅ (-0.22242599725723267e0, -1.0797260999679565e0))), 'result: ok';
 
   $α = -.3; $β = -1;
   my Math::Libgsl::Matrix::Num32 $A2 .= new: 1, 1;

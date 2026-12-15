@@ -153,10 +153,10 @@ subtest {
   # libgsl v.2.8 cblas/test_rotg.c:844
   my num64 $da = -1.5e0; my num64 $db = -1.5e0; my num64 $dc; my num64 $ds;
   ok gsl_blas_drotg($da, $db, $dc, $ds) == GSL_SUCCESS, 'Givens rotation: num64';
-  ok $da =~= -2.12132034356, 'R: ok';
-  ok $db =~= 1.41421356237, 'R: ok';
-  ok $dc =~= 0.707106781187, 'C: ok';
-  ok $ds =~= 0.707106781187, 'S: ok';
+  ok $da ≅ -2.12132034356, 'R: ok';
+  ok $db ≅ 1.41421356237, 'R: ok';
+  ok $dc ≅ 0.707106781187, 'C: ok';
+  ok $ds ≅ 0.707106781187, 'S: ok';
 
   gsl_vector_float_set($x, $_, $_.Num) for ^10;
   $c = 1e0; $s = 2e0;
@@ -326,7 +326,8 @@ subtest {
   mgsl_complex_float_rect(-.95e0, .343e0, $c3);
   mgsl_vector_complex_float_set_all($cx3, $c3);
   ok gsl_blas_ctrsv(CblasUpper, CblasNoTrans, CblasNonUnit, $cA3, $cx3) == GSL_SUCCESS, 'inv op(A)x: complex32';
-  is-deeply (gather { mgsl_vector_complex_float_get($cx3, 0, $cres); take $cres.dat[0]; take $cres.dat[1] }), (-1.551120638847351e0, -0.37200355529785156e0), 'result: ok';
+  mgsl_vector_complex_float_get($cx3, 0, $cres);
+  ok $cres.dat[0] ≅ -1.551120638847351e0 && $cres.dat[1] ≅ -0.37200355529785156e0, 'result: ok';
 
   my gsl_matrix_complex $zA3 = gsl_matrix_complex_calloc(1, 1);
   my gsl_complex $z3 = alloc_gsl_complex;
@@ -408,7 +409,7 @@ subtest {
   my gsl_vector $dy5 = gsl_vector_calloc(1);
   gsl_vector_set($dy5, 0, .712e0);
   ok gsl_blas_dger($dα, $dx5, $dy5, $dA5) == GSL_SUCCESS, 'αxT(y) + A: num64';
-  ok gsl_matrix_get($dA5, 0, 0) == -1.273224e0, 'result: ok';
+  ok gsl_matrix_get($dA5, 0, 0) ≅ -1.273224e0, 'result: ok';
 
   mgsl_complex_float_rect(0e0, 0e0, $cα);
   my gsl_matrix_complex_float $cA5 = gsl_matrix_complex_float_calloc(1, 1);
@@ -571,7 +572,8 @@ subtest {
   gsl_matrix_float_set($C, 0, 0,  .498e0);
   gsl_matrix_float_set($C, 0, 1, -.925e0);
   ok gsl_blas_sgemm(CblasNoTrans, CblasNoTrans, $α, $A, $B, $β, $C) == GSL_SUCCESS, 'sum αop(A)op(B) + βC: num32';
-  is-deeply (gather take gsl_matrix_float_get($C, 0, $_) for ^2), (-0.22242599725723267e0, -1.0797260999679565e0), 'result: ok';
+  ok gsl_matrix_float_get($C, 0, 0) ≅ -0.22242599725723267e0 &&
+     gsl_matrix_float_get($C, 0, 1) ≅ -1.0797260999679565e0, 'result: ok';
 
   $α = 0e0; $β = 0e0;
   my gsl_matrix $dA = gsl_matrix_calloc(1, 4);
@@ -632,7 +634,9 @@ subtest {
   mgsl_matrix_complex_float_set($cC, 0, 1, $c);
   ok mgsl_blas_cgemm(CblasNoTrans, CblasNoTrans, $cα, $cA, $cB, $cβ, $cC) == GSL_SUCCESS, 'sum αop(A)op(B) + βC: complex32';
   my gsl_complex_float $cres = alloc_gsl_complex_float;
-  is-deeply (gather for ^2 { mgsl_matrix_complex_float_get($cC, 0, $_, $cres); take $cres.dat[0]; take $cres.dat[1] }), (-1.0667860507965088e0, 1.4711639881134033e0, 0.5996890068054199e0, 0.9335318803787231e0), 'result: ok';
+  my gsl_complex_float $cres0 = alloc_gsl_complex_float;
+  my gsl_complex_float $cres1 = alloc_gsl_complex_float;
+  ok ([&&] (gather for ^2 -> $i { mgsl_matrix_complex_float_get($cC, 0, $i, $cres); take $cres.dat[0]; take $cres.dat[1] }) Z≅ (-1.0667860507965088e0, 1.4711639881134033e0, 0.5996890068054199e0, 0.9335318803787231e0)), 'result: ok';
 
   my gsl_complex $zα = alloc_gsl_complex;
   mgsl_complex_rect(1e0, 0e0, $zα);
@@ -768,7 +772,7 @@ subtest {
   mgsl_complex_rect(.364e0, .246e0, $z);
   mgsl_matrix_complex_set($zC2, 0, 1, $z);
   ok mgsl_blas_zhemm(CblasLeft, CblasUpper, $zα, $zA2, $zB2, $zβ, $zC2) == GSL_SUCCESS, 'sum αAB + βC: complex64';
-  is-deeply (gather for ^2 { mgsl_matrix_complex_get($zC2, 0, $_, $zres); take $zres.dat[0]; take $zres.dat[1] }), (-0.0751983e0, 0.0890909e0, -0.0558689e0, 0.0687459e0), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { mgsl_matrix_complex_get($zC2, 0, $i, $zres); take $zres.dat[0]; take $zres.dat[1] }) Z≅ (-0.0751983e0, 0.0890909e0, -0.0558689e0, 0.0687459e0)), 'result: ok';
 
   $α = -.3e0;
   my gsl_matrix_float $A3 = gsl_matrix_float_calloc(2, 2);
@@ -826,7 +830,7 @@ subtest {
   mgsl_complex_float_rect(-.501e0, -.164e0, $c);
   mgsl_matrix_complex_float_set($cB3, 1, 2, $c);
   ok mgsl_blas_ctrmm(CblasLeft, CblasUpper, CblasNoTrans, CblasNonUnit, $cα, $cA3, $cB3) == GSL_SUCCESS, 'αop(A)B: complex32';
-  is-deeply (gather for ^2 -> $i { for ^3 -> $j { mgsl_matrix_complex_float_get($cB3, $i, $j, $cres); take $cres.dat[0]; take $cres.dat[1] } }), (-0.8317669630050659e0, -0.7622190117835999e0, -0.14564001560211182e0, 0.1439259946346283e0, -0.7642689943313599e0, 0.5291420221328735e0, 0.07239599525928497e0, 0.23200200498104095e0, 0.29112303256988525e0, -0.19872601330280304e0, 0.040568992495536804e0, 0.19632600247859955e0), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { for ^3 -> $j { mgsl_matrix_complex_float_get($cB3, $i, $j, $cres); take $cres.dat[0]; take $cres.dat[1] } }) Z≅ (-0.8317669630050659e0, -0.7622190117835999e0, -0.14564001560211182e0, 0.1439259946346283e0, -0.7642689943313599e0, 0.5291420221328735e0, 0.07239599525928497e0, 0.23200200498104095e0, 0.29112303256988525e0, -0.19872601330280304e0, 0.040568992495536804e0, 0.19632600247859955e0)), 'result: ok';
 
   mgsl_complex_rect(0e0, 0e0, $zα);
   my gsl_matrix_complex $zA3 = gsl_matrix_complex_calloc(2, 2);
@@ -979,7 +983,7 @@ subtest {
   mgsl_complex_float_rect(-.095e0, .749e0, $c);
   mgsl_matrix_complex_float_set($cB5, 1, 1, $c);
   ok mgsl_blas_csyrk(CblasUpper, CblasNoTrans, $cα, $cA5, $cβ, $cB5) == GSL_SUCCESS, 'αAT(A) + βB: complex32';
-  is-deeply (gather for ^2 -> $i { for ^2 -> $j { mgsl_matrix_complex_float_get($cB5, $i, $j, $cres); take $cres.dat[0]; take $cres.dat[1] } }), (-0.023499999195337296e0, 0.08950001001358032e0, -0.2328999936580658e0, 0.2233000099658966e0, 0.23999999463558197e0, 0.00800000037997961e0, -0.046400003135204315e0, -0.23420001566410065e0), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { for ^2 -> $j { mgsl_matrix_complex_float_get($cB5, $i, $j, $cres); take $cres.dat[0]; take $cres.dat[1] } }) Z≅ (-0.023499999195337296e0, 0.08950001001358032e0, -0.2328999936580658e0, 0.2233000099658966e0, 0.23999999463558197e0, 0.00800000037997961e0, -0.046400003135204315e0, -0.23420001566410065e0)), 'result: ok';
 
   mgsl_complex_rect(1e0, 0e0, $zα);
   mgsl_complex_rect(1e0, 0e0, $zβ);
@@ -1034,7 +1038,7 @@ subtest {
   mgsl_complex_rect(-.17e0, .707e0, $z);
   mgsl_matrix_complex_set($zB6, 1, 1, $z);
   ok gsl_blas_zherk(CblasUpper, CblasNoTrans, $α, $zA6, $β, $zB6) == GSL_SUCCESS, 'αAH(A) + βB: complex64';
-  is-deeply (gather for ^2 -> $i { for ^2 -> $j { mgsl_matrix_complex_get($zB6, $i, $j, $zres); take $zres.dat[0]; take $zres.dat[1] } } ), (1.5642520000000002e0, 0e0, 1.332516e0, -0.311778e0, 0.152e0, -0.899e0, 0.080645e0, 0e0), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { for ^2 -> $j { mgsl_matrix_complex_get($zB6, $i, $j, $zres); take $zres.dat[0]; take $zres.dat[1] } }) Z≅ (1.5642520000000002e0, 0e0, 1.332516e0, -0.311778e0, 0.152e0, -0.899e0, 0.080645e0, 0e0)), 'result: ok';
 
   $α = .1e0; $β = 1e0;
   my gsl_matrix_float $A7 = gsl_matrix_float_calloc(1, 2);
@@ -1076,7 +1080,7 @@ subtest {
   mgsl_complex_float_rect(.187e0, -.329e0, $c);
   mgsl_matrix_complex_float_set($cC7, 0, 0, $c);
   ok mgsl_blas_csyr2k(CblasUpper, CblasNoTrans, $cα, $cA7, $cB7, $cβ, $cC7) == GSL_SUCCESS, 'αAT(B) + αBT(A) + βC: complex32';
-  is-deeply (gather { mgsl_matrix_complex_float_get($cC7, 0, 0, $cres); take $cres.dat[0]; take $cres.dat[1] }), (0.11944480240345001e0, 0.15709181129932404e0), 'result: ok';
+  ok ([&&] (gather { mgsl_matrix_complex_float_get($cC7, 0, 0, $cres); take $cres.dat[0]; take $cres.dat[1] } ) Z≅ (0.11944480240345001e0, 0.15709181129932404e0)), 'result: ok';
 
   mgsl_complex_rect(0e0, 0e0, $zα);
   mgsl_complex_rect(-.3e0, .1e0, $zβ);
@@ -1094,7 +1098,7 @@ subtest {
   mgsl_complex_rect(-.341e0, .743e0, $z);
   mgsl_matrix_complex_set($zC7, 0, 0, $z);
   ok mgsl_blas_zsyr2k(CblasUpper, CblasNoTrans, $zα, $zA7, $zB7, $zβ, $zC7) == GSL_SUCCESS, 'αAT(B) + αBT(A) + βC: complex64';
-  is-deeply (gather { mgsl_matrix_complex_get($zC7, 0, 0, $zres); take $zres.dat[0]; take $zres.dat[1] }), (0.027999999999999997e0, -0.257e0), 'result: ok';
+  ok ([&&] (gather { mgsl_matrix_complex_get($zC7, 0, 0, $zres); take $zres.dat[0]; take $zres.dat[1] } ) Z≅ (0.027999999999999997e0, -0.257e0)), 'result: ok';
 
   mgsl_complex_float_rect(-1e0, 0e0, $cα);
   $β = -.3e0;

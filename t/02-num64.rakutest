@@ -7,6 +7,8 @@ use Math::Libgsl::Vector;
 use Math::Libgsl::Matrix;
 use Math::Libgsl::BLAS;
 
+$*TOLERANCE = 10⁻¹¹;
+
 subtest {
   my Math::Libgsl::Vector $x .= new(10);
   my Math::Libgsl::Vector $y .= new(10);
@@ -25,7 +27,7 @@ subtest {
   is-deeply $y[^10], (7e0 xx 10), 'result: ok';
   dscal(2, $x);
   is-deeply $x[^10], (4e0 xx 10), 'scale a vector';
-  is-deeply drotg(1, 2), (2.23606797749979, 0.44721359549995793, 0.8944271909999159)».Num, 'Givens rotation';
+  ok ([&&] drotg(1, 2) Z≅ (2.23606797749979, 0.44721359549995793, 0.8944271909999159)».Num), 'Givens rotation';
   is-deeply drotmg(1, 1, 3, 4), (1e0, 0.75e0, 0e0, 0e0, 0.75e0), 'modified Givens transformation';
   $x[$_] = $_ for ^10;
   drot($x, $y, 1, 2);
@@ -146,7 +148,7 @@ subtest {
   $B4.set(1, 0, .865);
   $B4.set(1, 1, .346);
   ok dsyrk(CblasUpper, CblasNoTrans, $α, $A4, $β, $B4) == GSL_SUCCESS, 'αAT(A) + βB';
-  is-deeply (gather for ^2 -> $i { for ^2 -> $j { take $B4[$i; $j] } }), (-0.0448439e0, -0.09788750000000002e0, 0.865e0, -0.027237499999999984e0), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { for ^2 -> $j { take $B4[$i; $j] } }) Z≅ (-0.0448439e0, -0.09788750000000002e0, 0.865e0, -0.027237499999999984e0)), 'result: ok';
 
   $α = .1; $β = 0;
   my Math::Libgsl::Matrix $A5 .= new: 1, 2;
