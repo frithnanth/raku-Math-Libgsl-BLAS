@@ -15,7 +15,7 @@
   ],
   "builder": "Distribution::Builder::MakeFromJSON",
   "depends": [
-    "Math::Libgsl::Constants",
+    "Math::Libgsl::Constants:ver<0.0.14+>",
     "Math::Libgsl::Complex",
     "Math::Libgsl::Matrix"
   ],
