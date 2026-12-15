@@ -11,6 +11,8 @@ use Math::Libgsl::Raw::Matrix::Complex32 :ALL;
 use Math::Libgsl::Raw::BLAS :ALL;
 use NativeCall;
 
+$*TOLERANCE = 10⁻¹¹;
+
 subtest {
   my gsl_vector_float $x = gsl_vector_float_calloc(10);
   gsl_vector_float_set_all($x, 2e0);
@@ -148,11 +150,13 @@ subtest {
   ok $c == 0.4472135901451111, 'C: ok';
   ok $s == 0.8944271802902222, 'S: ok';
 
-  my num64 $da = 1e0; my num64 $db = 2e0; my num64 $dc; my num64 $ds;
+  # libgsl v.2.8 cblas/test_rotg.c:844
+  my num64 $da = -1.5e0; my num64 $db = -1.5e0; my num64 $dc; my num64 $ds;
   ok gsl_blas_drotg($da, $db, $dc, $ds) == GSL_SUCCESS, 'Givens rotation: num64';
-  ok $da == 2.23606797749979, 'R: ok';
-  ok $dc == 0.44721359549995793, 'C: ok';
-  ok $ds == 0.8944271909999159, 'S: ok';
+  ok $da =~= -2.12132034356, 'R: ok';
+  ok $db =~= 1.41421356237, 'R: ok';
+  ok $dc =~= 0.707106781187, 'C: ok';
+  ok $ds =~= 0.707106781187, 'S: ok';
 
   gsl_vector_float_set($x, $_, $_.Num) for ^10;
   $c = 1e0; $s = 2e0;
