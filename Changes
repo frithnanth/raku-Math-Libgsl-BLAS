@@ -1,6 +1,7 @@
 Revision history for Math-Libgsl-BLAS
 
 {{$NEXT}}
+    - Add support for MacOS
 
 0.0.5  2024-02-05T11:45:35Z
     - Drop the obsolete .absolute call :-)
