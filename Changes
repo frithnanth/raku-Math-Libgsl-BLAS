@@ -1,6 +1,8 @@
 Revision history for Math-Libgsl-BLAS
 
 {{$NEXT}}
+
+0.0.6  2026-12-16T16:51:59Z
     - Add support for MacOS
 
 0.0.5  2024-02-05T11:45:35Z
