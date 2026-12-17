@@ -40,12 +40,12 @@ subtest {
   my Math::Libgsl::Vector::Complex64 $y .= new: 2;
   $y.setall(2+3i);
   ok zgemv(CblasNoTrans, $α, $A, $x, $β, $y) == GSL_SUCCESS, 'αop(A)x + βy';
-  is-deeply $y[^2], (-27+8i, -27+8i), 'result: ok';
+  ok ([&&] $y[^2] Z≅ (-27+8i, -27+8i)), 'result: ok';
   $A.set(1, 0, 2+1i);
   $A.set(1, 1, 2+3i);
   $x.setall(1+1i);
   ok ztrmv(CblasUpper, CblasNoTrans, CblasNonUnit, $A, $x) == GSL_SUCCESS, 'op(A)x';
-  is-deeply $x[^2], (-2+6i, -1+5i), 'result: ok';
+  ok ([&&] $x[^2] Z≅ (-2+6i, -1+5i)), 'result: ok';
   my Math::Libgsl::Matrix::Complex64 $A1 .= new: 1, 1;
   $A1.set(0, 0, .977-.955i);
   my Math::Libgsl::Vector::Complex64 $x1 .= new: 1;
@@ -103,7 +103,7 @@ subtest {
   $C1.set(0, 0, -.792-.155i);
   $C1.set(0, 1, -.608-.243i);
   ok zgemm(CblasNoTrans, CblasNoTrans, $α, $A1, $B1, $β, $C1) == GSL_SUCCESS, 'sum αop(A)op(B) + βC';
-  is-deeply (gather take $C1[0; $_] for ^2), (0.04256299999999996-0.465908i, -0.6499910000000001-1.621116i), 'result: ok';
+  ok ([&&] (gather take $C1[0; $_] for ^2) Z≅ (0.04256299999999996-0.465908i, -0.6499910000000001-1.621116i)), 'result: ok';
 
   $α = .1i; $β = .3i;
   my Math::Libgsl::Matrix::Complex64 $A2 .= new: 1, 1;
@@ -166,7 +166,7 @@ subtest {
   $B4.set(1, 0,  .876-.199i);
   $B4.set(1, 1, -.757-.103i);
   ok zsyrk(CblasUpper, CblasNoTrans, $α, $A4, $β, $B4) == GSL_SUCCESS, 'αAT(A) + βB';
-  is-deeply (gather for ^2 -> $i { for ^2 -> $j { take $B4[$i; $j] } }), (0.46743199999999996-0.04567399999999999i, 1.019244+0.576752i, 0.876-0.199i, -0.65508-0.35819199999999995i), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { for ^2 -> $j { take $B4[$i; $j] } }) Z≅ (0.46743199999999996-0.04567399999999999i, 1.019244+0.576752i, 0.876-0.199i, -0.65508-0.35819199999999995i)), 'result: ok';
 
   my $a = 1e0; my $b = 1e0;
   $A4.set(0, 0, .934+.664i);

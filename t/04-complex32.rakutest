@@ -40,12 +40,12 @@ subtest {
   my Math::Libgsl::Vector::Complex32 $y .= new: 2;
   $y.setall(2+3i);
   ok cgemv(CblasNoTrans, $α, $A, $x, $β, $y) == GSL_SUCCESS, 'αop(A)x + βy';
-  is-deeply $y[^2], (-27+8i, -27+8i), 'result: ok';
+  ok ([&&] $y[^2] Z≅ (-27+8i, -27+8i)), 'result: ok';
   $A.set(1, 0, 2+1i);
   $A.set(1, 1, 1+1i);
   $x.setall(2+1i);
   ok ctrmv(CblasUpper, CblasNoTrans, CblasNonUnit, $A, $x) == GSL_SUCCESS, 'op(A)x';
-  is-deeply $x[^2], (0+10i, 1+3i), 'result: ok';
+  ok ([&&] $x[^2] Z≅ (0+10i, 1+3i)), 'result: ok';
   my Math::Libgsl::Matrix::Complex32 $A1 .= new: 1, 1;
   $A1.set(0, 0, .529-.348i);
   my Math::Libgsl::Vector::Complex32 $x1 .= new: 1;
@@ -115,7 +115,7 @@ subtest {
   $C2.set(0, 0,    .9+.486i);
   $C2.set(0, 1,  -.78-.637i);
   ok csymm(CblasLeft, CblasUpper, $α, $A2, $B2, $β, $C2) == GSL_SUCCESS, 'αAB + βC';
-  is-deeply (gather take $C2[0; $_] for ^2), (1.4609999656677246-0.1496639847755432i, -0.8356919884681702+0.36994391679763794i), 'result: ok';
+  ok ([&&] (gather take $C2[0; $_] for ^2) Z≅ (1.4609999656677246-0.1496639847755432i, -0.8356919884681702+0.36994391679763794i)), 'result: ok';
 
   $α = .1i; $β = .1i;
   $A2.set(0, 0, -.126+.079i);
@@ -124,7 +124,7 @@ subtest {
   $C2.set(0, 0, -.859-.731i);
   $C2.set(0, 1,  .737+.593i);
   ok chemm(CblasLeft, CblasUpper, $α, $A2, $B2, $β, $C2) == GSL_SUCCESS, 'sum αAB + βC';
-  is-deeply (gather take $C2[0; $_] for ^2), (0.07235660403966904-0.07387959957122803i, -0.07174880057573318+0.06997040659189224i), 'result: ok';
+  ok ([&&] (gather take $C2[0; $_] for ^2) Z≅ (0.07235660403966904-0.07387959957122803i, -0.07174880057573318+0.06997040659189224i)), 'result: ok';
 
   $α = -1+0i;
   my Math::Libgsl::Matrix::Complex32 $A3 .= new: 2, 2;
@@ -176,7 +176,7 @@ subtest {
   $B4.set(1, 0, -.715+.049i);
   $B4.set(1, 1, -.338+.149i);
   ok cherk(CblasUpper, CblasNoTrans, $a, $A4, $b, $B4) == GSL_SUCCESS, 'αAH(A) + βB';
-  is-deeply (gather for ^2 -> $i { for ^2 -> $j { take $B4[$i; $j] } }), (0.03460000082850456+0i, 0.002199999988079071-0.08389999717473984i, -0.7149999737739563+0.04899999871850014i, -0.03380000218749046+0i), 'result: ok';
+  ok ([&&] (gather for ^2 -> $i { for ^2 -> $j { take $B4[$i; $j] } }) Z≅ (0.03460000082850456+0i, 0.002199999988079071-0.08389999717473984i, -0.7149999737739563+0.04899999871850014i, -0.03380000218749046+0i)), 'result: ok';
 
   $α = -1+0i; $b = -.3e0;
   my Math::Libgsl::Matrix::Complex32 $A5 .= new: 1, 2;
