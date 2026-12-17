@@ -1,6 +1,6 @@
 use v6;
 
-unit class Math::Libgsl::BLAS::Num32:ver<0.0.6>:auth<zef:FRITH>;
+unit class Math::Libgsl::BLAS::Num32:ver<0.0.7>:auth<zef:FRITH>;
 
 use NativeCall;
 use Math::Libgsl::Raw::BLAS :ALL;

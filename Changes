@@ -2,6 +2,10 @@ Revision history for Math-Libgsl-BLAS
 
 {{$NEXT}}
 
+0.0.7  2026-12-17T15:15:15Z
+    - Apply $*TOLERANCE to more tests
+    - Add credits
+
 0.0.6  2026-12-16T16:51:59Z
     - Add support for MacOS
 
